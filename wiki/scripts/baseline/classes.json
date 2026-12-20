@@ -1,0 +1,172 @@
+[
+  {
+    "name": "Knight",
+    "soulLevel": 9,
+    "stats": {
+      "str": 13,
+      "dex": 12,
+      "int": 9,
+      "fth": 9,
+      "lck": 7
+    },
+    "otherStats": {
+      "vig": 12,
+      "att": 10,
+      "end": 11,
+      "vit": 15
+    }
+  },
+  {
+    "name": "Mercenary",
+    "soulLevel": 8,
+    "stats": {
+      "str": 10,
+      "dex": 16,
+      "int": 10,
+      "fth": 8,
+      "lck": 9
+    },
+    "otherStats": {
+      "vig": 11,
+      "att": 12,
+      "end": 11,
+      "vit": 10
+    }
+  },
+  {
+    "name": "Warrior",
+    "soulLevel": 7,
+    "stats": {
+      "str": 16,
+      "dex": 9,
+      "int": 8,
+      "fth": 9,
+      "lck": 11
+    },
+    "otherStats": {
+      "vig": 14,
+      "att": 6,
+      "end": 12,
+      "vit": 11
+    }
+  },
+  {
+    "name": "Herald",
+    "soulLevel": 9,
+    "stats": {
+      "str": 12,
+      "dex": 11,
+      "int": 8,
+      "fth": 13,
+      "lck": 11
+    },
+    "otherStats": {
+      "vig": 12,
+      "att": 10,
+      "end": 9,
+      "vit": 12
+    }
+  },
+  {
+    "name": "Thief",
+    "soulLevel": 5,
+    "stats": {
+      "str": 9,
+      "dex": 13,
+      "int": 10,
+      "fth": 8,
+      "lck": 14
+    },
+    "otherStats": {
+      "vig": 10,
+      "att": 11,
+      "end": 10,
+      "vit": 9
+    }
+  },
+  {
+    "name": "Assassin",
+    "soulLevel": 10,
+    "stats": {
+      "str": 10,
+      "dex": 14,
+      "int": 11,
+      "fth": 9,
+      "lck": 10
+    },
+    "otherStats": {
+      "vig": 10,
+      "att": 14,
+      "end": 11,
+      "vit": 10
+    }
+  },
+  {
+    "name": "Sorcerer",
+    "soulLevel": 6,
+    "stats": {
+      "str": 7,
+      "dex": 12,
+      "int": 16,
+      "fth": 7,
+      "lck": 12
+    },
+    "otherStats": {
+      "vig": 9,
+      "att": 16,
+      "end": 9,
+      "vit": 7
+    }
+  },
+  {
+    "name": "Pyromancer",
+    "soulLevel": 8,
+    "stats": {
+      "str": 12,
+      "dex": 9,
+      "int": 14,
+      "fth": 14,
+      "lck": 7
+    },
+    "otherStats": {
+      "vig": 11,
+      "att": 12,
+      "end": 10,
+      "vit": 8
+    }
+  },
+  {
+    "name": "Cleric",
+    "soulLevel": 7,
+    "stats": {
+      "str": 12,
+      "dex": 8,
+      "int": 7,
+      "fth": 16,
+      "lck": 13
+    },
+    "otherStats": {
+      "vig": 10,
+      "att": 14,
+      "end": 9,
+      "vit": 7
+    }
+  },
+  {
+    "name": "Deprived",
+    "soulLevel": 1,
+    "stats": {
+      "str": 10,
+      "dex": 10,
+      "int": 10,
+      "fth": 10,
+      "lck": 10
+    },
+    "otherStats": {
+      "vig": 10,
+      "att": 10,
+      "end": 10,
+      "vit": 10
+    }
+  }
+]

@@ -112,6 +112,7 @@ describe('consistency checks', () => {
 const SAVE = `${homedir()}/ds3-saves/test-fixture.sl2`;
 
 describe.skipIf(!existsSync(SAVE))('owner save', () => {
+  if (!existsSync(SAVE)) return;
   const file = new Uint8Array(readFileSync(SAVE));
   const entries = parseSl2(file);
 
@@ -191,6 +192,7 @@ describe.skipIf(!existsSync(SAVE))('owner save', () => {
 const EQUIP_SAVE = `${homedir()}/ds3-saves/test-equip-fixture.sl2`;
 
 describe.skipIf(!existsSync(SAVE) || !existsSync(EQUIP_SAVE))('equipment writing', () => {
+  if (!existsSync(SAVE) || !existsSync(EQUIP_SAVE)) return;
   const file = new Uint8Array(readFileSync(SAVE));
   const confirmed = new Uint8Array(readFileSync(EQUIP_SAVE));
   // Inventory rows in SAVE: Anri's Straight Sword +5 49, Knight Helm 6, Covetous 48, Small Leather Shield 32.

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Redirecting | DS3 Toolkit</title>
+  <script>
+    (function () {
+      var base = '/ds3-toolkit';
+      var path = location.pathname;
+      if (path === base + '/wiki' || path.indexOf(base + '/wiki/') === 0) {
+        sessionStorage.setItem('ds3wiki:redirect', path + location.search + location.hash);
+        location.replace(base + '/wiki/');
+      } else if (path === base + '/calc' || path.indexOf(base + '/calc/') === 0) {
+        location.replace(base + '/calc/' + location.hash);
+      } else {
+        location.replace(base + '/');
+      }
+    })();
+  </script>
+</head>
+<body></body>
+</html>

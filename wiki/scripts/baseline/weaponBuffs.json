@@ -1,0 +1,353 @@
+[
+  {
+    "name": "Charcoal Pine Resin",
+    "slug": "charcoal-pine-resin",
+    "spEffectId": 2100,
+    "kind": "consumable",
+    "element": "fire",
+    "base": 85,
+    "physRate": 1.0,
+    "scalesInt": false,
+    "scalesFth": false,
+    "duration": 60.0,
+    "requirements": {
+      "int": 0,
+      "fth": 0
+    },
+    "status": null,
+    "fpCost": null,
+    "slots": null
+  },
+  {
+    "name": "Charcoal Pine Bundle",
+    "slug": "charcoal-pine-bundle",
+    "spEffectId": 2110,
+    "kind": "consumable",
+    "element": "fire",
+    "base": 110,
+    "physRate": 1.0,
+    "scalesInt": false,
+    "scalesFth": false,
+    "duration": 11.0,
+    "requirements": {
+      "int": 0,
+      "fth": 0
+    },
+    "status": null,
+    "fpCost": null,
+    "slots": null
+  },
+  {
+    "name": "Gold Pine Resin",
+    "slug": "gold-pine-resin",
+    "spEffectId": 2120,
+    "kind": "consumable",
+    "element": "lightning",
+    "base": 95,
+    "physRate": 1.0,
+    "scalesInt": false,
+    "scalesFth": false,
+    "duration": 60.0,
+    "requirements": {
+      "int": 0,
+      "fth": 0
+    },
+    "status": null,
+    "fpCost": null,
+    "slots": null
+  },
+  {
+    "name": "Gold Pine Bundle",
+    "slug": "gold-pine-bundle",
+    "spEffectId": 2130,
+    "kind": "consumable",
+    "element": "lightning",
+    "base": 120,
+    "physRate": 1.0,
+    "scalesInt": false,
+    "scalesFth": false,
+    "duration": 11.0,
+    "requirements": {
+      "int": 0,
+      "fth": 0
+    },
+    "status": null,
+    "fpCost": null,
+    "slots": null
+  },
+  {
+    "name": "Pale Pine Resin",
+    "slug": "pale-pine-resin",
+    "spEffectId": 2190,
+    "kind": "consumable",
+    "element": "magic",
+    "base": 90,
+    "physRate": 1.0,
+    "scalesInt": false,
+    "scalesFth": false,
+    "duration": 60.0,
+    "requirements": {
+      "int": 0,
+      "fth": 0
+    },
+    "status": null,
+    "fpCost": null,
+    "slots": null
+  },
+  {
+    "name": "Human Pine Resin",
+    "slug": "human-pine-resin",
+    "spEffectId": 2170,
+    "kind": "consumable",
+    "element": "dark",
+    "base": 95,
+    "physRate": 1.0,
+    "scalesInt": false,
+    "scalesFth": false,
+    "duration": 60.0,
+    "requirements": {
+      "int": 0,
+      "fth": 0
+    },
+    "status": null,
+    "fpCost": null,
+    "slots": null
+  },
+  {
+    "name": "Rotten Pine Resin",
+    "slug": "rotten-pine-resin",
+    "spEffectId": 2150,
+    "kind": "consumable",
+    "element": null,
+    "base": 0,
+    "physRate": 1.0,
+    "scalesInt": false,
+    "scalesFth": false,
+    "duration": 60.0,
+    "requirements": {
+      "int": 0,
+      "fth": 0
+    },
+    "status": {
+      "type": "poison",
+      "buildup": 45
+    },
+    "fpCost": null,
+    "slots": null
+  },
+  {
+    "name": "Carthus Rouge",
+    "slug": "carthus-rouge",
+    "spEffectId": 2180,
+    "kind": "consumable",
+    "element": null,
+    "base": 0,
+    "physRate": 1.0,
+    "scalesInt": false,
+    "scalesFth": false,
+    "duration": 60.0,
+    "requirements": {
+      "int": 0,
+      "fth": 0
+    },
+    "status": {
+      "type": "bleed",
+      "buildup": 20
+    },
+    "fpCost": null,
+    "slots": null
+  },
+  {
+    "name": "Magic Weapon",
+    "slug": "magic-weapon",
+    "spEffectId": 101310000,
+    "kind": "sorcery",
+    "element": "magic",
+    "base": 75,
+    "physRate": 1.0,
+    "scalesInt": true,
+    "scalesFth": false,
+    "duration": 90.0,
+    "requirements": {
+      "int": 10,
+      "fth": 0
+    },
+    "status": null,
+    "fpCost": 25,
+    "slots": 1
+  },
+  {
+    "name": "Great Magic Weapon",
+    "slug": "great-magic-weapon",
+    "spEffectId": 101311000,
+    "kind": "sorcery",
+    "element": "magic",
+    "base": 85,
+    "physRate": 1.0,
+    "scalesInt": true,
+    "scalesFth": false,
+    "duration": 60.0,
+    "requirements": {
+      "int": 15,
+      "fth": 0
+    },
+    "status": null,
+    "fpCost": 35,
+    "slots": 1
+  },
+  {
+    "name": "Crystal Magic Weapon",
+    "slug": "crystal-magic-weapon",
+    "spEffectId": 101312000,
+    "kind": "sorcery",
+    "element": "magic",
+    "base": 95,
+    "physRate": 1.0,
+    "scalesInt": true,
+    "scalesFth": false,
+    "duration": 60.0,
+    "requirements": {
+      "int": 30,
+      "fth": 0
+    },
+    "status": null,
+    "fpCost": 45,
+    "slots": 1
+  },
+  {
+    "name": "Frozen Weapon",
+    "slug": "frozen-weapon",
+    "spEffectId": 101313000,
+    "kind": "sorcery",
+    "element": null,
+    "base": 0,
+    "physRate": 1.0,
+    "scalesInt": false,
+    "scalesFth": false,
+    "duration": 60.0,
+    "requirements": {
+      "int": 15,
+      "fth": 0
+    },
+    "status": {
+      "type": "frost",
+      "buildup": 48
+    },
+    "fpCost": 30,
+    "slots": 1
+  },
+  {
+    "name": "Hidden Weapon",
+    "slug": "hidden-weapon",
+    "spEffectId": 101340000,
+    "kind": "sorcery",
+    "element": null,
+    "base": 0,
+    "physRate": 1.0,
+    "scalesInt": false,
+    "scalesFth": false,
+    "duration": 45.0,
+    "requirements": {
+      "int": 12,
+      "fth": 0
+    },
+    "status": null,
+    "fpCost": 25,
+    "slots": 1
+  },
+  {
+    "name": "Carthus Flame Arc",
+    "slug": "carthus-flame-arc",
+    "spEffectId": 102435000,
+    "kind": "pyromancy",
+    "element": "fire",
+    "base": 80,
+    "physRate": 1.0,
+    "scalesInt": true,
+    "scalesFth": true,
+    "duration": 90.0,
+    "requirements": {
+      "int": 10,
+      "fth": 10
+    },
+    "status": null,
+    "fpCost": 30,
+    "slots": 1
+  },
+  {
+    "name": "Lightning Blade",
+    "slug": "lightning-blade",
+    "spEffectId": 103590000,
+    "kind": "miracle",
+    "element": "lightning",
+    "base": 95,
+    "physRate": 1.0,
+    "scalesInt": false,
+    "scalesFth": true,
+    "duration": 60.0,
+    "requirements": {
+      "int": 0,
+      "fth": 30
+    },
+    "status": null,
+    "fpCost": 50,
+    "slots": 1
+  },
+  {
+    "name": "Darkmoon Blade",
+    "slug": "darkmoon-blade",
+    "spEffectId": 103591000,
+    "kind": "miracle",
+    "element": "magic",
+    "base": 95,
+    "physRate": 1.0,
+    "scalesInt": false,
+    "scalesFth": true,
+    "duration": 60.0,
+    "requirements": {
+      "int": 0,
+      "fth": 30
+    },
+    "status": null,
+    "fpCost": 50,
+    "slots": 1
+  },
+  {
+    "name": "Dark Blade",
+    "slug": "dark-blade",
+    "spEffectId": 103640000,
+    "kind": "miracle",
+    "element": "dark",
+    "base": 85,
+    "physRate": 1.0,
+    "scalesInt": false,
+    "scalesFth": true,
+    "duration": 60.0,
+    "requirements": {
+      "int": 0,
+      "fth": 25
+    },
+    "status": null,
+    "fpCost": 35,
+    "slots": 1
+  },
+  {
+    "name": "Blessed Weapon",
+    "slug": "blessed-weapon",
+    "spEffectId": 103760000,
+    "kind": "miracle",
+    "element": null,
+    "base": 0,
+    "physRate": 1.075,
+    "scalesInt": false,
+    "scalesFth": false,
+    "duration": 45.0,
+    "requirements": {
+      "int": 0,
+      "fth": 15
+    },
+    "status": null,
+    "fpCost": 35,
+    "slots": 1
+  }
+]

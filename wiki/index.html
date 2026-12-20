@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Text-first Dark Souls III Wiki covering the Base Game, Ashes of Ariandel, and The Ringed City." />
+  <title>DS3 Wiki</title>
+  <script>
+    // Restore clean SPA path after GitHub Pages 404.html redirect
+    (function () {
+      var redirect = sessionStorage.getItem('ds3wiki:redirect');
+      if (redirect) {
+        sessionStorage.removeItem('ds3wiki:redirect');
+        if (redirect !== location.pathname + location.search + location.hash) {
+          history.replaceState(null, '', redirect);
+        }
+      }
+    })();
+  </script>
+</head>
+<body>
+  <div id="app"></div>
+  <script type="module" src="/wiki/src/main.tsx"></script>
+</body>
+</html>

@@ -40,6 +40,10 @@ function App() {
 
   const weapon = route.page === 'weapon' ? weapons.find((w) => w.slug === route.slug) : undefined;
   const calcPage = route.page === 'home' || route.page === 'weapon';
+  const pageKey =
+    route.page === 'build'
+      ? 'build'
+      : `${route.page}:${'slug' in route ? route.slug : 'section' in route ? (route.section ?? '') : ''}`;
 
   return (
     <div class="app">
@@ -60,7 +64,7 @@ function App() {
         </a>
       </header>
 
-      <main class={route.page === 'home' || route.page === 'buffs' || route.page === 'spells' || route.page === 'rings' || route.page === 'info' ? 'layout' : undefined}>
+      <main key={pageKey} class={`page-reveal ${route.page === 'home' || route.page === 'buffs' || route.page === 'spells' || route.page === 'rings' || route.page === 'info' ? 'layout' : ''}`.trim()}>
         {route.page === 'home' && <Sidebar settings={settings} allGroups={ALL_GROUPS} onChange={update} />}
         {calcPage && (
           <div class="content">

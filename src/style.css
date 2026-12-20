@@ -2108,3 +2108,111 @@ input.select-search {
   gap: var(--space-2);
   margin-bottom: var(--space-2);
 }
+
+/* ---------- Restrained Micro-Interactions ---------- */
+.page-reveal {
+  animation: page-reveal 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bulk button,
+.build-share button,
+.build-btn,
+.reset,
+.back,
+.back-btn,
+.scroll-hint,
+.save-slot {
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+}
+
+.bulk button:active:not(:disabled),
+.build-share button:active:not(:disabled),
+.build-btn:active:not(:disabled),
+.reset:active,
+.back:active,
+.back-btn:active,
+.scroll-hint:active,
+.save-slot:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+header nav a {
+  transition: color 0.14s ease, border-color 0.14s ease;
+}
+
+.field,
+input[type='number'],
+input[type='search'],
+input[type='text'],
+select {
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.field legend {
+  transition: color 0.14s ease;
+}
+
+input[type='checkbox'] {
+  transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+input[type='checkbox']:checked {
+  animation: check-pop 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.weapon-table tbody td,
+.plan-table tbody td,
+.ar-table tbody td,
+.picker-list button {
+  transition: background-color 0.14s ease;
+}
+
+.enemy-picker[open] {
+  animation: modal-drop 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.enemy-picker[open]::backdrop {
+  animation: fade-in 0.14s ease-out;
+}
+
+.ring-menu[open] .ring-menu-list {
+  animation: modal-drop 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scroll-hint {
+  animation: hint-in 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes page-reveal {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes check-pop {
+  0% { transform: scale(0.86); }
+  60% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+@keyframes modal-drop {
+  from { opacity: 0; transform: translateY(-10px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes hint-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
