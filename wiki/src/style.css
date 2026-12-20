@@ -262,6 +262,14 @@ fieldset.field:focus-within > legend {
   color: var(--accent);
 }
 
+fieldset.field:has(> select) {
+  padding: 0;
+}
+
+fieldset.field:has(> select) > legend {
+  margin-left: 8px;
+}
+
 fieldset.field input,
 fieldset.field select {
   width: 100%;
@@ -283,7 +291,10 @@ fieldset.field input::placeholder {
 }
 
 fieldset.field select {
-  padding-right: 18px;
+  width: calc(100% + 2px);
+  height: calc(100% + 1px);
+  margin: 0 -1px -1px;
+  padding: 0 28px 2px 11px;
   background-color: transparent;
   cursor: pointer;
 }
@@ -298,25 +309,59 @@ fieldset.field select option {
   fieldset.field select::picker(select) {
     appearance: base-select;
   }
-  fieldset.field select::picker-icon {
-    display: none;
-  }
   fieldset.field select {
     display: flex;
     align-items: center;
-    padding-right: 22px;
-    background: transparent var(--chevron-icon) right 2px center / 11px 11px no-repeat;
+    padding: 0 11px 2px 11px;
+    background: transparent;
+  }
+  fieldset.field select::picker-icon {
+    content: '';
+    width: 11px;
+    height: 11px;
+    margin-left: auto;
+    flex-shrink: 0;
+    background: var(--chevron-icon) center / 11px 11px no-repeat;
+    transition: transform 175ms cubic-bezier(0.05, 0.7, 0.1, 1);
+  }
+  fieldset.field select:open::picker-icon {
+    transform: rotate(180deg);
   }
   fieldset.field select::picker(select) {
+    min-width: anchor-size(width);
     max-height: min(380px, 60vh);
-    margin-top: 4px;
+    margin-block: 4px;
     padding: 4px;
     border: 1px solid var(--field-line);
     border-radius: var(--radius);
     background: var(--bg-solid);
     color: var(--text);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.45);
     scrollbar-width: thin;
     scrollbar-color: var(--accent-line) transparent;
+    opacity: 0;
+    transform: perspective(560px) translateY(-6px) scaleY(0.84) rotateX(-10deg);
+    transform-origin: top center;
+    transition:
+      opacity 120ms cubic-bezier(0.3, 0, 0.8, 0.15),
+      transform 130ms cubic-bezier(0.3, 0, 0.8, 0.15),
+      overlay 130ms allow-discrete,
+      display 130ms allow-discrete;
+  }
+  fieldset.field select:open::picker(select) {
+    opacity: 1;
+    transform: perspective(560px) translateY(0) scaleY(1) rotateX(0deg);
+    transition:
+      opacity 150ms cubic-bezier(0.05, 0.7, 0.1, 1),
+      transform 180ms cubic-bezier(0.05, 0.7, 0.1, 1),
+      overlay 180ms allow-discrete,
+      display 180ms allow-discrete;
+  }
+  @starting-style {
+    fieldset.field select:open::picker(select) {
+      opacity: 0;
+      transform: perspective(560px) translateY(-6px) scaleY(0.84) rotateX(-10deg);
+    }
   }
   fieldset.field select option {
     min-height: 32px;
@@ -324,6 +369,28 @@ fieldset.field select option {
     border-radius: var(--radius);
     background: transparent;
     white-space: nowrap;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition:
+      background-color 100ms ease,
+      color 100ms ease,
+      opacity 130ms cubic-bezier(0.05, 0.7, 0.1, 1),
+      transform 150ms cubic-bezier(0.05, 0.7, 0.1, 1);
+  }
+  fieldset.field select:open option {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  fieldset.field select:open option:nth-child(2) { transition-delay: 0ms, 0ms, 16ms, 16ms; }
+  fieldset.field select:open option:nth-child(3) { transition-delay: 0ms, 0ms, 32ms, 32ms; }
+  fieldset.field select:open option:nth-child(4) { transition-delay: 0ms, 0ms, 48ms, 48ms; }
+  fieldset.field select:open option:nth-child(5) { transition-delay: 0ms, 0ms, 64ms, 64ms; }
+  fieldset.field select:open option:nth-child(n + 6) { transition-delay: 0ms, 0ms, 76ms, 76ms; }
+  @starting-style {
+    fieldset.field select:open option {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
   }
   fieldset.field select option::checkmark {
     display: none;

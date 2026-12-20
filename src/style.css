@@ -246,12 +246,25 @@ input[type='search']:focus-visible {
   line-height: 1;
   color: var(--text-dim);
 }
+.field:has(> select) {
+  padding: 0;
+}
+.field:has(> select) > legend {
+  margin-left: var(--space-2);
+}
 .field input,
 .field select {
   height: calc(var(--control-h) - var(--space-2));
   padding: 0 var(--space-1);
   border: none;
   background: transparent;
+}
+.field:has(> select) > select {
+  width: calc(100% + 2px);
+  height: calc(var(--control-h) - var(--space-2) + 4px);
+  margin: 0 -1px -1px;
+  padding: 0 calc(var(--space-2) + 1px) 2px calc(var(--space-3) + 1px);
+  cursor: pointer;
 }
 
 .enemy-field {
@@ -1427,18 +1440,27 @@ col.ring-location {
   .field select::picker(select) {
     appearance: base-select;
   }
-  .field select::picker-icon {
-    display: none; /* the chevron is the background image */
-  }
   .field select {
     display: flex;
     align-items: center;
-    padding-right: var(--space-5);
-    background: transparent var(--chevron-icon) right var(--space-1) center / 12px 12px no-repeat;
+    background: transparent;
+  }
+  .field select::picker-icon {
+    content: '';
+    width: 12px;
+    height: 12px;
+    margin-left: auto;
+    flex-shrink: 0;
+    background: var(--chevron-icon) center / 12px 12px no-repeat;
+    transition: transform 175ms cubic-bezier(0.05, 0.7, 0.1, 1);
+  }
+  .field select:open::picker-icon {
+    transform: rotate(180deg);
   }
   .field select::picker(select) {
+    min-width: anchor-size(width);
     max-height: min(420px, 60vh);
-    margin-top: var(--space-1);
+    margin-block: var(--space-1);
     padding: var(--space-1);
     border: 1px solid var(--control-line);
     border-radius: var(--radius);
@@ -1447,6 +1469,29 @@ col.ring-location {
     box-shadow: 0 var(--space-2) var(--space-5) rgb(0 0 0 / 0.5);
     scrollbar-width: thin;
     scrollbar-color: var(--accent-line) transparent;
+    opacity: 0;
+    transform: perspective(560px) translateY(-6px) scaleY(0.84) rotateX(-10deg);
+    transform-origin: top center;
+    transition:
+      opacity 120ms cubic-bezier(0.3, 0, 0.8, 0.15),
+      transform 130ms cubic-bezier(0.3, 0, 0.8, 0.15),
+      overlay 130ms allow-discrete,
+      display 130ms allow-discrete;
+  }
+  .field select:open::picker(select) {
+    opacity: 1;
+    transform: perspective(560px) translateY(0) scaleY(1) rotateX(0deg);
+    transition:
+      opacity 150ms cubic-bezier(0.05, 0.7, 0.1, 1),
+      transform 180ms cubic-bezier(0.05, 0.7, 0.1, 1),
+      overlay 180ms allow-discrete,
+      display 180ms allow-discrete;
+  }
+  @starting-style {
+    .field select:open::picker(select) {
+      opacity: 0;
+      transform: perspective(560px) translateY(-6px) scaleY(0.84) rotateX(-10deg);
+    }
   }
   .field select option {
     min-height: var(--row-h);
@@ -1454,6 +1499,28 @@ col.ring-location {
     border-radius: var(--radius);
     background: transparent;
     white-space: nowrap;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition:
+      background-color 100ms ease,
+      color 100ms ease,
+      opacity 130ms cubic-bezier(0.05, 0.7, 0.1, 1),
+      transform 150ms cubic-bezier(0.05, 0.7, 0.1, 1);
+  }
+  .field select:open option {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .field select:open option:nth-child(2) { transition-delay: 0ms, 0ms, 16ms, 16ms; }
+  .field select:open option:nth-child(3) { transition-delay: 0ms, 0ms, 32ms, 32ms; }
+  .field select:open option:nth-child(4) { transition-delay: 0ms, 0ms, 48ms, 48ms; }
+  .field select:open option:nth-child(5) { transition-delay: 0ms, 0ms, 64ms, 64ms; }
+  .field select:open option:nth-child(n + 6) { transition-delay: 0ms, 0ms, 76ms, 76ms; }
+  @starting-style {
+    .field select:open option {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
   }
   .field select option::checkmark {
     display: none;
@@ -1498,10 +1565,14 @@ col.ring-location {
   box-shadow: 0 var(--space-2) var(--space-5) rgb(0 0 0 / 0.5);
   scrollbar-width: thin;
   scrollbar-color: var(--accent-line) transparent;
+  transform-origin: top center;
+  animation: select-drop 180ms cubic-bezier(0.05, 0.7, 0.1, 1);
 }
 .select-list.up {
   top: auto;
   bottom: calc(100% + var(--space-1));
+  transform-origin: bottom center;
+  animation: select-drop-up 180ms cubic-bezier(0.05, 0.7, 0.1, 1);
 }
 .select-list.right {
   left: auto;
@@ -1515,7 +1586,13 @@ col.ring-location {
   border-radius: var(--radius);
   white-space: nowrap;
   cursor: pointer;
+  animation: select-item-in 150ms cubic-bezier(0.05, 0.7, 0.1, 1) both;
 }
+.select-list [role='option']:nth-child(2) { animation-delay: 14ms; }
+.select-list [role='option']:nth-child(3) { animation-delay: 28ms; }
+.select-list [role='option']:nth-child(4) { animation-delay: 42ms; }
+.select-list [role='option']:nth-child(5) { animation-delay: 56ms; }
+.select-list [role='option']:nth-child(n + 6) { animation-delay: 68ms; }
 .select-list .active {
   background: var(--row-hover);
 }
@@ -2006,7 +2083,7 @@ input.select-search {
 }
 
 /* narrower: character and equipment side by side, results below */
-@media (max-width: 1279px) {
+@media (max-width: 1399px) {
   .plan-layout {
     grid-template-columns: 340px minmax(0, 1fr);
   }
@@ -2219,7 +2296,8 @@ input[type='checkbox']:checked {
 }
 
 .ring-menu[open] .ring-menu-list {
-  animation: modal-drop 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: top left;
+  animation: select-drop 180ms cubic-bezier(0.05, 0.7, 0.1, 1);
 }
 
 .scroll-hint {
@@ -2235,6 +2313,33 @@ input[type='checkbox']:checked {
   0% { transform: scale(0.86); }
   60% { transform: scale(1.08); }
   100% { transform: scale(1); }
+}
+
+@keyframes select-drop {
+  from {
+    opacity: 0;
+    transform: perspective(560px) translateY(-6px) scaleY(0.84) rotateX(-10deg);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(560px) translateY(0) scaleY(1) rotateX(0deg);
+  }
+}
+
+@keyframes select-drop-up {
+  from {
+    opacity: 0;
+    transform: perspective(560px) translateY(6px) scaleY(0.84) rotateX(10deg);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(560px) translateY(0) scaleY(1) rotateX(0deg);
+  }
+}
+
+@keyframes select-item-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes modal-drop {
