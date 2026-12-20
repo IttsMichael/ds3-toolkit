@@ -1,7 +1,7 @@
 import type { Route } from '../lib/router';
-import { handleLinkClick, withBase } from '../lib/router';
+import { handleLinkClick, LANDING_URL, withBase } from '../lib/router';
 import type { RouteCategory } from '../types/wiki';
-import { BonfireIcon, CloseIcon, ListIcon, MenuIcon, SearchIcon } from './Icons';
+import { ArrowLeftIcon, BonfireIcon, CloseIcon, ListIcon, MenuIcon, SearchIcon } from './Icons';
 
 const TOP_NAV: { label: string; route: RouteCategory; matches: RouteCategory[] }[] = [
   { label: 'Areas', route: 'areas', matches: ['areas'] },
@@ -44,6 +44,18 @@ export function Header({
               {sidebarOpen ? <CloseIcon size={17} /> : <MenuIcon size={17} />}
             </span>
           </button>
+
+          <a
+            class="hub-link"
+            href={LANDING_URL}
+            aria-label="Back to landing page (Calculator and Wiki)"
+            title="Back to landing page (Calculator & Wiki)"
+          >
+            <ArrowLeftIcon size={13} />
+            <span class="hub-link-label">Hub</span>
+          </a>
+
+          <span class="header-sep" aria-hidden="true" />
 
           <a class="site-brand" href={withBase('/')} onClick={(e) => handleLinkClick(e, '/')}>
             <BonfireIcon size={19} />

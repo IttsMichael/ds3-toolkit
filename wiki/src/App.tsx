@@ -23,7 +23,9 @@ import {
 import { buildLinkMatcher } from './lib/crosslink';
 import { CATEGORY_BY_ROUTE } from './lib/meta';
 import {
+  CALC_URL,
   handleLinkClick,
+  LANDING_URL,
   navigate,
   ROUTE_TO_CHUNK,
   useRoute,
@@ -341,9 +343,12 @@ function WikiShell() {
             Unofficial fan compendium for Dark Souls III (1.15.2 · Base + Ashes of Ariandel + The Ringed City). Not affiliated with FromSoftware or Bandai Namco.
           </span>
           <span>
-            Companion to{' '}
+            <a href={LANDING_URL}>Landing Page</a>
+            {' · '}
+            <a href={CALC_URL}>Calculator</a>
+            {' · '}
             <a href="https://github.com/IttsMichael/ds3-toolkit" target="_blank" rel="noopener noreferrer">
-              DS3 Toolkit
+              GitHub
             </a>
           </span>
         </footer>

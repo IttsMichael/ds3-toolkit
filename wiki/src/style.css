@@ -466,6 +466,50 @@ fieldset.field select option {
   min-width: 0;
 }
 
+.hub-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  height: 28px;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--text-dim);
+  font-size: var(--size-small);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.02em;
+  line-height: 1;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color 0.14s ease, border-color 0.14s ease, background-color 0.14s ease, transform 0.1s ease;
+}
+
+.hub-link:hover {
+  color: var(--accent);
+  border-color: var(--accent-line);
+  background: var(--band-active);
+  text-decoration: none;
+}
+
+.hub-link:active {
+  transform: translateY(1px);
+}
+
+.hub-link svg {
+  transition: transform 0.14s ease;
+}
+
+.hub-link:hover svg {
+  transform: translateX(-2px);
+}
+
+.header-sep {
+  width: 1px;
+  height: 18px;
+  background: var(--line);
+  flex-shrink: 0;
+}
+
 .site-brand {
   display: inline-flex;
   align-items: center;
@@ -1793,6 +1837,24 @@ fieldset.field select option {
   margin-bottom: var(--space-3);
 }
 
+.drawer-hub-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) 0 var(--space-3);
+  margin-bottom: var(--space-4);
+  border-bottom: 1px solid var(--line);
+  color: var(--text-dim);
+  font-size: var(--size-small);
+  font-weight: var(--weight-bold);
+  transition: color 0.14s ease;
+}
+
+.drawer-hub-link:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+
 /* ---------- Footer ---------- */
 .site-footer {
   width: 100%;
@@ -1851,6 +1913,11 @@ fieldset.field select option {
   .header-search .search-label { display: none; }
   .header-search { flex: 0 0 auto; width: auto; margin-left: auto; }
   .editorial-row { grid-template-columns: 1fr; gap: var(--space-2); }
+}
+
+@media (max-width: 460px) {
+  .hub-link { width: 28px; padding: 0; justify-content: center; }
+  .hub-link-label { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

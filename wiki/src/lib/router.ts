@@ -39,6 +39,8 @@ const VALID_CATEGORIES = new Set<string>(Object.keys(ROUTE_TO_CHUNK));
 
 const ROOT_BASE = (import.meta.env.BASE_URL ?? '/').replace(/\/$/, '');
 const BASE = `${ROOT_BASE}/wiki`;
+export const LANDING_URL = `${ROOT_BASE}/`;
+export const CALC_URL = `${ROOT_BASE}/calc/`;
 
 export function withBase(path: string): string {
   const clean = path.startsWith('/') ? path : `/${path}`;

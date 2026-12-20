@@ -1,8 +1,8 @@
 import { CATEGORIES } from '../lib/meta';
 import { prefetchCategory } from '../lib/data-loader';
-import { handleLinkClick, withBase, type Route } from '../lib/router';
+import { handleLinkClick, LANDING_URL, withBase, type Route } from '../lib/router';
 import type { CategoryKey } from '../types/wiki';
-import { CategoryIcon, CloseIcon } from './Icons';
+import { ArrowLeftIcon, CategoryIcon, CloseIcon } from './Icons';
 
 const PILLARS = ['World', 'Equipment', 'Items & Magic', 'Characters', 'Knowledge'];
 
@@ -90,6 +90,10 @@ export function MobileSidebarDrawer({
             <CloseIcon size={16} />
           </button>
         </div>
+        <a href={LANDING_URL} class="drawer-hub-link">
+          <ArrowLeftIcon size={14} />
+          <span>Back to Hub (Calculator &amp; Wiki)</span>
+        </a>
         <SidebarContent route={route} counts={counts} onNavigate={onClose} />
       </aside>
     </>

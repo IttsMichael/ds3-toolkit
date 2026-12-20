@@ -26,6 +26,9 @@ import { loadSettings, saveSettings, type Settings } from './ui/settings';
 import { weaponTypes } from './ui/tableModel';
 
 const ALL_GROUPS = weaponTypes(weapons);
+const BASE = (import.meta.env.BASE_URL ?? '/').replace(/\/$/, '');
+const LANDING_URL = `${BASE}/`;
+const WIKI_URL = `${BASE}/wiki/`;
 
 function App() {
   const route = useRoute();
@@ -48,7 +51,22 @@ function App() {
   return (
     <div class="app">
       <header>
-        <h1><a href="#/">DS3 Toolkit</a></h1>
+        <div class="header-brand">
+          <a
+            class="hub-link"
+            href={LANDING_URL}
+            aria-label="Back to landing page (Calculator and Wiki)"
+            title="Back to landing page (Calculator & Wiki)"
+          >
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5" />
+              <path d="m12 19-7-7 7-7" />
+            </svg>
+            <span>Hub</span>
+          </a>
+          <span class="header-sep" aria-hidden="true" />
+          <h1><a href="#/">DS3 Toolkit</a></h1>
+        </div>
         <nav>
           {NAV.map(([label, root, pages]) => {
             const here = pages.includes(route.page);
@@ -105,6 +123,10 @@ function App() {
         Unofficial fan project, not affiliated with or endorsed by FromSoftware or Bandai Namco. Dark Souls is a trademark of its owners.
         Data from Dark Souls III 1.15.2. Runs in your browser: no accounts, no tracking; settings stay on your device.{' '}
         <a href="#/info/credits">Credits</a>
+        {' · '}
+        <a href={LANDING_URL}>Landing page</a>
+        {' · '}
+        <a href={WIKI_URL}>Wiki</a>
       </footer>
       {route.page !== 'build' && <ScrollHint />}
     </div>
